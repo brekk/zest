@@ -5,7 +5,6 @@ import List from "List"
 import { Just, Nothing, fromMaybe, isJust } from "Maybe"
 import { charAt, length } from "String"
 import String from "String"
-import { Wish } from "Wish"
 
 
 
@@ -20,7 +19,6 @@ export capitalize = Fn.when(
     )(s)
       ++ String.slice(1, String.length(s), s),
 )
-
 export REGEX = {
   NON_WORD_AND_SPACES: "[\\W\\s]",
   COMMA_SPACE_CLOSED: ",\\s\\)",
@@ -39,20 +37,16 @@ export REGEX = {
     IMPORT: "^import\\s?(type)?\\s?([{}.,]*)\\s?from\\s?(.*)",
   },
 }
-
 export removeTrailingComma = String.replace(REGEX.COMMA_SPACE_CLOSED, " )")
-
 export slug = pipe(
   String.toLower,
   capitalize,
   String.trim,
   String.replace(REGEX.NON_WORD_AND_SPACES, " "),
 )
-
 export hasMadlibFile = String.match(REGEX.CAPTURING.MADLIB_FILE)
 export replaceMadlibFileByPattern = String.replace(REGEX.CAPTURING.MADLIB_FILE)
 export hasSlash = String.contains("/")
-
 export linkMadFilesToDomainWithPath = (domain, path, _, _, line) => Fn.when(
   hasMadlibFile,
   Fn.ifElse(
@@ -61,22 +55,13 @@ export linkMadFilesToDomainWithPath = (domain, path, _, _, line) => Fn.when(
     replaceMadlibFileByPattern("[$1.mad](" ++ domain ++ path ++ "/src/$1.mad)"),
   ),
 )(line)
-
-
 export linkMadFilesToGithub = linkMadFilesToDomainWithPath("//github.com")
-
 export isCommented = String.startsWith("//")
 export isUncommented = Fn.complement(isCommented)
-
-
 export isUnclosedOpen = Fn.both(Fn.complement(String.contains(`)`)), String.startsWith(`(`))
 export isUnopenedClose = Fn.both(Fn.complement(String.contains(`(`)), String.endsWith(`)`))
-
 isSignature :: String -> Boolean
 export isSignature = Fn.both(String.contains("::"), isUncommented)
-
-
-
 collapseParensBy :: (List String -> String) -> List String -> List String
 export collapseParensBy = (joiner, raw) => {
   helper = (processed, current, xs) => where(xs) {
@@ -102,9 +87,7 @@ export collapseParensBy = (joiner, raw) => {
   }
   return helper([], [], raw)
 }
-
 export collapseSignatureParens = collapseParensBy(String.join(" -> "))
-
 // TODO: make this cross-env and move to prelude
 
 indexOfAfter :: Integer -> Char -> String -> Integer
@@ -144,6 +127,5 @@ export indexOfAfterWhile = (h, ch, str) => {
   }
   return matched
 }
-
 indexOf :: Char -> String -> Integer
 export indexOf = indexOfAfter(0)

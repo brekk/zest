@@ -10,25 +10,23 @@ import Math from "Math"
 import { Just, Nothing } from "Maybe"
 import String from "String"
 import Tuple from "Tuple"
-import Wish from "Wish"
 
 import VFile from "spirit-gum/VFile"
+import Whim from "whim"
 
 import Zest from "@/Zest"
 
 
 
-fillfull = (badMsg, goodMsg, wish) => Wish.fulfill(
+fillfull = (badMsg, goodMsg, w) => Whim.fulfill(
   (bad) => {
     IO.pTrace(badMsg, bad)
   },
   (good) => {
     IO.pTrace(goodMsg, good)
   },
-  wish,
+  w,
 )
-
-
 INITIAL_STATE :: State
 INITIAL_STATE = {
   assignments: [],
@@ -38,13 +36,12 @@ INITIAL_STATE = {
   importHeads: [],
   importTails: [],
 }
-
 // map(log.main("processed?!")),
 
-chop = (i, xs) => List.slice(i, List.length(xs), xs)
+// chop = (i, xs) => List.slice(i, List.length(xs), xs)
 
 main = pipe(
-  chop(1),
+  List.drop(1),
   IO.pTrace("inputs!?"),
   map(
     (v) => pipe(
@@ -52,8 +49,7 @@ main = pipe(
       Zest.postProcess,
     )(INITIAL_STATE),
   ),
-  IO.pTrace("processed!?"),
-  Wish.parallel,
+  Whim.parallel,
   fillfull("Barf!", "Yay!"),
   Fn.always({}),
 )
