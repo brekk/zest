@@ -39,13 +39,14 @@ INITIAL_STATE = {
 // map(log.main("processed?!")),
 
 // chop = (i, xs) => List.slice(i, List.length(xs), xs)
-
+// gg :: String -> State -> Whim State
+gg = (source) => VFile.fromPath(source, Zest.rules)
 main = pipe(
   List.drop(1),
   IO.pTrace("inputs!?"),
   map(
     (v) => pipe(
-      VFile.fromPath(v, Zest.rules),
+      gg(v),
       Zest.postProcess,
     )(INITIAL_STATE),
   ),

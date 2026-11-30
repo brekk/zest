@@ -2,8 +2,8 @@ import IO from "IO"
 import List from "List"
 import String from "String"
 
+import { ConcreteFile } from "spirit-gum"
 import Line from "spirit-gum/Line"
-import VFile from "spirit-gum/VFile"
 import Whim from "whim"
 
 import I from "@/Imports"
@@ -60,5 +60,5 @@ export processImports = (path, _lines, _state) => {
   importHeads = processed ? [] : _state.importHeads
   importTails = processed ? [] : _state.importTails
   IO.pTrace("JOIN", imports)
-  return VFile.ConcreteFile(path, _lines, { ..._state, importHeads, importTails, imports })
+  return ConcreteFile(path, _lines, { ..._state, importHeads, importTails, imports })
 }

@@ -1,5 +1,5 @@
-import type { VFileLine } from "spirit-gum/Line"
-import type { ConcreteFile, ConcreteTransformer } from "spirit-gum/VFile"
+import type { ConcreteFile, VFileLine } from "spirit-gum"
+import type { ConcreteTransformer } from "spirit-gum/VFile"
 
 import type { State } from "@/State"
 
@@ -8,8 +8,8 @@ import Math from "Math"
 import { Just, Nothing } from "Maybe"
 import String from "String"
 
+import { ConcreteFile } from "spirit-gum"
 import Line from "spirit-gum/Line"
-import VFile from "spirit-gum/VFile"
 
 import TypeSig from "@/Signature"
 import CString from "@/String"
@@ -55,7 +55,7 @@ export processSignatures = (path, lines, state) => {
         { output, inputs: CString.collapseSignatureParens(inputs) }
     },
   )
-  return VFile.ConcreteFile(
+  return ConcreteFile(
     path,
     lines,
     pipe(

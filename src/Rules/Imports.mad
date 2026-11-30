@@ -6,8 +6,6 @@ import String from "String"
 import Rule from "spirit-gum/Rule"
 import LineT from "spirit-gum/Rule/TransformerLine"
 
-import CString from "@/String"
-
 
 
 export ruleImports = Rule.lineRule(

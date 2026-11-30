@@ -46,17 +46,13 @@ captureTypeOrAlias = (regex, aliased, state, index, line) => {
     #[state, line]
   }
 }
-
 captureTypes = captureTypeOrAlias(CString.REGEX.CAPTURING.TYPES, false)
 captureAliases = captureTypeOrAlias(CString.REGEX.CAPTURING.ALIAS, true)
-
 export ruleTypes = Rule.lineRule(false, "zest/type", [], [Transformer.ofLineRaw(captureTypes)])
-
 export ruleAliases = Rule.lineRule(
   false,
   "zest/type-alias",
   [],
   [Transformer.ofLineRaw(captureAliases)],
 )
-
 export rules = [ruleTypes, ruleAliases]

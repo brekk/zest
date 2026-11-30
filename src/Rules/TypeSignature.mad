@@ -38,7 +38,6 @@ export captureSignatures = (state, index, line) => #[
   },
   line,
 ]
-
 captureAssignmentsAndExports = (state, index, line) => {
   match = String.match(CString.REGEX.CAPTURING.ASSIGNMENT, line)
   return if (match) {
@@ -82,13 +81,10 @@ captureAssignmentsAndExports = (state, index, line) => {
     #[state, line]
   }
 }
-
-
 export ruleSignature = Rule.lineRule(
   false,
   "zest/type-signature",
   [],
   [Transformer.ofLineRaw(captureSignatures), Transformer.ofLineRaw(captureAssignmentsAndExports)],
 )
-
 export rule = ruleSignature

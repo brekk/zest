@@ -3,8 +3,8 @@ import List from "List"
 import { fromMaybe } from "Maybe"
 import String from "String"
 
+import { ConcreteFile, EmptyLine } from "spirit-gum"
 import Line from "spirit-gum/Line"
-import VFile from "spirit-gum/VFile"
 
 import TypeSig from "@/Signature"
 import CString from "@/String"
@@ -24,7 +24,6 @@ segment = (_lines, _range) => where(_range) {
       map(Line.render),
     )(_lines)
 }
-
 extractTypeOrAliasName = pipe(
   String.split("="),
   List.first,
@@ -36,7 +35,6 @@ extractTypeOrAliasName = pipe(
   String.replace(CString.REGEX.ALIAS, ""),
   String.trim,
 )
-
 extractConstructors = pipe(
   String.split("="),
   List.last,
@@ -47,7 +45,6 @@ extractConstructors = pipe(
     ),
   ),
 )
-
 nearestEmptyOrAssignment = (index, lines, sigs, assignments) => {
   helper = (ctx, xs) => ctx.done
     ? ctx.current
@@ -72,7 +69,7 @@ nearestEmptyOrAssignment = (index, lines, sigs, assignments) => {
       }
     )
   // convert assignments into "lines"
-  assLines = map(where { #[i, _, _] => Line.EmptyLine(i) }, assignments)
+  assLines = map(where { #[i, _, _] => EmptyLine(i) }, assignments)
   sigLines = chain(
     (x) => pipe(
       TypeSig.range,
@@ -81,7 +78,7 @@ nearestEmptyOrAssignment = (index, lines, sigs, assignments) => {
           [a, z]
       },
       List.reject(Fn.equals(-1)),
-      map(Line.EmptyLine),
+      map(EmptyLine),
     )(x),
     sigs,
   )
@@ -126,7 +123,7 @@ export processTypesAndAliases = (path, _lines, _state) => {
         finalize(TypeDef.Def, _ex, _name, _bod, _range, _cons)
     },
   )
-  return VFile.ConcreteFile(
+  return ConcreteFile(
     path,
     _lines,
     {
