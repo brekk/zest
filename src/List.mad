@@ -1,0 +1,44 @@
+import List from "List"
+import { Just, Nothing } from "Maybe"
+
+import Log from "@/Log"
+
+
+
+export reducerWithInitializer = (initializer, step, init, xs) => {
+  indexed = initializer(xs)
+
+  runner = (#[stopper, state], list) => stopper
+    ? state
+    : where(list) {
+      [] =>
+        state
+
+      [pair, ...z] =>
+        where(step(state, pair)) {
+          #[stop, _state] =>
+            stop ? _state : runner(#[false, _state], z)
+        }
+    }
+  return runner(init, indexed)
+}
+export indexedReducer = reducerWithInitializer(
+  (xs) => pipe(
+    List.length,
+    List.range(0),
+    List.zip($, xs),
+  )(xs),
+)
+export indexOfAfter = (start, check, list) => pipe(
+  List.drop(start),
+  indexedReducer(
+    (_, #[i, x]) => check(x) ? #[true, Just(i + start)] : #[false, Nothing],
+    #[false, Nothing],
+  ),
+)(list)
+export indexOf = indexOfAfter(0)
+export positiveSlice = (start, end, x) => if (start < 0 || end < 0) {
+  x
+} else {
+  List.slice(start, end, x)
+}

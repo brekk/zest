@@ -4,3 +4,10 @@ zest
 - rule:type
 - rule:type:signature
 - signature
+- signature:detail
+- postprocess
+- postprocess:detail
+- postprocess:imports
+- postprocess:types
+- postprocess:type-signature
+- detail

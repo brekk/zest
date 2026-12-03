@@ -1,0 +1,50 @@
+import type { WhimCFile } from "spirit-gum"
+
+import type { State } from "@/State"
+
+import Fn from "Function"
+import IO from "IO"
+import List from "List"
+import String from "String"
+
+import VFile from "spirit-gum/VFile"
+import Whim from "whim"
+
+import Log from "@/Log"
+import Zest from "@/Zest"
+
+
+
+fillfull = (badMsg, goodMsg, w) => Whim.fulfill(
+  (bad) => {
+    IO.pTrace(badMsg, bad)
+  },
+  (good) => {
+    IO.pTrace(goodMsg, good)
+  },
+  w,
+)
+INITIAL_STATE :: State
+INITIAL_STATE = {
+  assignments: [],
+  signatures: [],
+  types: [],
+  imports: [],
+  importHeads: [],
+  importTails: [],
+}
+fromPath :: String -> State -> WhimCFile State
+fromPath = VFile.fromPath($, Zest.rules)
+main = pipe(
+  List.drop(1),
+  map(
+    (v) => pipe(
+      fromPath(v),
+      map(Log.env.zest("FROM PATH")),
+      Zest.postProcess,
+    )(INITIAL_STATE),
+  ),
+  Whim.parallel,
+  fillfull("Barf!", "Yay!"),
+  Fn.always({}),
+)

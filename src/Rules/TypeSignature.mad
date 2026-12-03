@@ -7,6 +7,7 @@ import String from "String"
 import Rule from "spirit-gum/Rule"
 import Transformer from "spirit-gum/Rule/TransformerLine"
 
+import Log from "@/Log"
 import TypeSig from "@/Signature"
 import CString from "@/String"
 
@@ -25,7 +26,13 @@ export captureSignatures = (state, index, line) => #[
             ...state,
             signatures: [
               ...state.signatures,
-              TypeSig.Signature(false, _name, String.trim(signature), #[index, -1], [], ""),
+              Log
+                .tapped
+                .rule(
+                  "HEY WHAT?",
+                  (v) => ({ v, index }),
+                  TypeSig.Signature(false, _name, String.trim(signature), #[index, -1], [], ""),
+                ),
             ],
           }
 

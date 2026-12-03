@@ -1,5 +1,4 @@
-import type { ConcreteFile, VFileLine } from "spirit-gum"
-import type { ConcreteTransformer } from "spirit-gum/VFile"
+import type { ConcreteFile, ConcreteTransformer, VFileLine } from "spirit-gum"
 
 import type { State } from "@/State"
 
@@ -11,6 +10,8 @@ import String from "String"
 import { ConcreteFile } from "spirit-gum"
 import Line from "spirit-gum/Line"
 
+import _List from "@/List"
+import Log from "@/Log"
 import TypeSig from "@/Signature"
 import CString from "@/String"
 
@@ -43,7 +44,7 @@ export processSignatures = (path, lines, state) => {
   sigToIO = pipe(
     String.split("->"),
     map(String.trim),
-    (parts) => where(#[List.slice(0, List.length(parts) - 1, parts), List.last(parts)]) {
+    (parts) => where(#[_List.positiveSlice(0, List.length(parts) - 1, parts), List.last(parts)]) {
       #[head, Just(end)] =>
         ({ inputs: head, output: end })
 
@@ -66,12 +67,13 @@ export processSignatures = (path, lines, state) => {
             do {
               signature = cleanSignature(start, end, lines, _signature)
               io = sigToIO(signature)
+              thisThing = _List.positiveSlice(0, List.length(io.inputs) - 2, io.inputs)
               return TypeSig.Signature(
                 _exported,
                 _name,
                 signature,
                 #[start, end],
-                List.slice(0, List.length(io.inputs) - 2, io.inputs),
+                thisThing,
                 io.output,
               )
             }

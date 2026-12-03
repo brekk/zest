@@ -8,7 +8,7 @@ DEPS := $(foreach dir, $(SOURCES), $(wildcard $(dir)/*))
 $(BUILD_DIR)/$(EXEC): $(DEPS)
 	mkdir -p $(dir $@)
 	echo "compiling! - zest"
-	madlib compile -i src/Main.mad -t llvm -o $@
+	madlib compile -i src/tools/Zest.mad -t llvm -o $@
 	echo "built! - zest"
 
 README.md: madlib.json
