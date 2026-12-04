@@ -15,12 +15,12 @@ import Zest from "@/Zest"
 
 
 
-fillfull = (badMsg, goodMsg, w) => Whim.fulfill(
+fillfull = (badMsg, w) => Whim.fulfill(
   (bad) => {
     IO.pTrace(badMsg, bad)
   },
   (good) => {
-    IO.pTrace(goodMsg, good)
+    IO.pLog(good)
   },
   w,
 )
@@ -45,6 +45,6 @@ main = pipe(
     )(INITIAL_STATE),
   ),
   Whim.parallel,
-  fillfull("Barf!", "Yay!"),
+  fillfull("Barf!"),
   Fn.always({}),
 )

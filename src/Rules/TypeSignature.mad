@@ -17,9 +17,7 @@ captureSignatures :: State -> Integer -> String -> #[State, String]
 export captureSignatures = (state, index, line) => #[
   if (CString.isSignature(line)) {
     pipe(
-      String.replace(CString.REGEX.CAPTURING.TYPE_SIGNATURE, "$1<><>$2"),
-      String.split("<><>"),
-      map(String.trim),
+      CString.regexBinarySplit(CString.REGEX.CAPTURING.TYPE_SIGNATURE),
       where {
         [_name, signature] =>
           {
@@ -49,10 +47,7 @@ captureAssignmentsAndExports = (state, index, line) => {
   match = String.match(CString.REGEX.CAPTURING.ASSIGNMENT, line)
   return if (match) {
     pipe(
-      String.trim,
-      String.replace(CString.REGEX.CAPTURING.ASSIGNMENT, "$1<><>$2"),
-      String.split("<><>"),
-      map(String.trim),
+      CString.regexBinarySplit(CString.REGEX.CAPTURING.ASSIGNMENT),
       where {
         [ex, expected] =>
           pipe(

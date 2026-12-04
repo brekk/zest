@@ -129,3 +129,8 @@ export indexOfAfterWhile = (h, ch, str) => {
 }
 indexOf :: Char -> String -> Integer
 export indexOf = indexOfAfter(0)
+export regexBinarySplit = (regex) => pipe(
+  String.replace(regex, "$1<><>$2"),
+  String.split("<><>"),
+  map(String.trim),
+)

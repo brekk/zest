@@ -26,6 +26,11 @@
       "minVersion": "3.0.4",
       "url": "https://github.com/brekk/whim/archive/refs/tags/v3.0.4.zip",
       "description": "whim"
+    },
+    {
+      "minVersion": "4.0.0",
+      "url": "https://github.com/brekk/pyrite/archive/refs/tags/v4.0.0.zip",
+      "description": "pyrite"
     }
   ]
 }

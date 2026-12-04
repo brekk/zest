@@ -15,6 +15,7 @@ import TypeDef from "@/Type"
 
 
 
+// let's not render here so that we can preserve our line numbers
 segment = (_lines, _range) => where(_range) {
   #[s, e] =>
     pipe(
@@ -101,7 +102,7 @@ nearestEmptyOrAssignment = (index, lines, sigs, assignments) => {
     List.sort,
   )(lines)
 
-  return helper({ done: false, current: -1 }, allLines)
+  return Log.env.detail("-->", helper({ done: false, current: -1 }, allLines))
 }
 exportLine = String.startsWith("export")
 sliceIfWeFindAnotherExport = (x) => pipe(
@@ -131,26 +132,30 @@ sliceExportsOnSameLine = (x) => if (String.match("export", x)) {
 } else {
   x
 }
+flattenNestedDefinition = pipe(
+  map(String.trim),
+  List.reject(
+    pipe(
+      String.trim,
+      String.startsWith("//"),
+    ),
+  ),
+  sliceIfWeFindAnotherExport,
+  String.unwords,
+  sliceExportsOnSameLine,
+  CString.removeTrailingComma,
+)
 finalizeType = (_lines, _state) => (fn, _ex, _name, _bod, _range, _cons) => where(_range) {
   #[s, e] =>
     do {
       return if (e < 1) do {
         end = nearestEmptyOrAssignment(s, _lines, _state.signatures, _state.assignments)
 
+
         range = #[s, end]
         typeDef = pipe(
           segment(_lines),
-          map(String.trim),
-          List.reject(
-            pipe(
-              String.trim,
-              String.startsWith("//"),
-            ),
-          ),
-          sliceIfWeFindAnotherExport,
-          String.unwords,
-          sliceExportsOnSameLine,
-          CString.removeTrailingComma,
+          flattenNestedDefinition,
         )(range)
 
         return fn(
