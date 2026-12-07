@@ -6,7 +6,7 @@ import Log from "@/Log"
 
 
 
-cli = (x, args) => Process.exec(x, args, Process.DEFAULT_COMMAND_OPTIONS)
+cli = Process.exec($, $, Process.DEFAULT_COMMAND_OPTIONS)
 sieve = Pyrite.panhandleAsync("./golden")
 Pyrite.testAsyncByPath(
   ".",
@@ -14,7 +14,6 @@ Pyrite.testAsyncByPath(
     "zest correctly processes types",
     () => pipe(
       cli("./build/zest"),
-      map(Log.env.zest("TEST?")),
       map(.stdout),
     )(["src/PostProcess/Types.mad"]),
   ),
