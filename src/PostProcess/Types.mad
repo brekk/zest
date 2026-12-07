@@ -170,10 +170,6 @@ finalizeType = (_lines, _state) => (fn, _ex, _name, _bod, _range, _cons) => wher
       }
     }
 }
-import IO from "IO"
-
-
-
 export processTypesAndAliases = (path, _lines, _state) => {
   finalize = finalizeType(_lines, _state)
   findEndsOfTypes = map(

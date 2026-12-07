@@ -42,6 +42,7 @@ main = pipe(
       fromPath(v),
       map(Log.env.zest("FROM PATH")),
       Zest.postProcess,
+      // map(() => {}),
     )(INITIAL_STATE),
   ),
   Whim.parallel,

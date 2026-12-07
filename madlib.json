@@ -28,8 +28,8 @@
       "description": "whim"
     },
     {
-      "minVersion": "4.0.0",
-      "url": "https://github.com/brekk/pyrite/archive/refs/tags/v4.0.0.zip",
+      "minVersion": "5.0.0",
+      "url": "https://github.com/brekk/pyrite/archive/refs/tags/v5.0.0.zip",
       "description": "pyrite"
     }
   ]

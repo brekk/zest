@@ -201,51 +201,47 @@
       ValidLine(170, "      }"),
       ValidLine(171, "    }"),
       ValidLine(172, "}"),
-      ValidLine(173, "import IO from \"IO\""),
-      EmptyLine(174),
-      EmptyLine(175),
-      EmptyLine(176),
       ValidLine(
-        177,
+        173,
         "export processTypesAndAliases = (path, _lines, _state) => {"
       ),
-      ValidLine(178, "  finalize = finalizeType(_lines, _state)"),
-      ValidLine(179, "  findEndsOfTypes = map("),
-      ValidLine(180, "    (ty) => where(ty) {"),
+      ValidLine(174, "  finalize = finalizeType(_lines, _state)"),
+      ValidLine(175, "  findEndsOfTypes = map("),
+      ValidLine(176, "    (ty) => where(ty) {"),
       ValidLine(
-        181,
+        177,
         "      TypeDef.DefAlias(_ex, _name, _bod, _range, _cons) =>"
       ),
       ValidLine(
-        182,
+        178,
         "        finalize(TypeDef.DefAlias, _ex, _name, _bod, _range, _cons)"
       ),
-      EmptyLine(183),
-      ValidLine(184, "      TypeDef.Def(_ex, _name, _bod, _range, _cons) =>"),
+      EmptyLine(179),
+      ValidLine(180, "      TypeDef.Def(_ex, _name, _bod, _range, _cons) =>"),
       ValidLine(
-        185,
+        181,
         "        finalize(TypeDef.Def, _ex, _name, _bod, _range, _cons)"
       ),
-      ValidLine(186, "    },"),
-      ValidLine(187, "  )"),
-      ValidLine(188, "  return ConcreteFile("),
-      ValidLine(189, "    path,"),
-      ValidLine(190, "    _lines,"),
-      ValidLine(191, "    {"),
-      ValidLine(192, "      ..._state,"),
-      ValidLine(193, "      types: pipe("),
-      ValidLine(194, "        .types,"),
-      ValidLine(195, "        findEndsOfTypes,"),
-      ValidLine(196, "      )(_state),"),
-      ValidLine(197, "    },"),
-      ValidLine(198, "  )"),
-      ValidLine(199, "}"),
-      EmptyLine(200)
+      ValidLine(182, "    },"),
+      ValidLine(183, "  )"),
+      ValidLine(184, "  return ConcreteFile("),
+      ValidLine(185, "    path,"),
+      ValidLine(186, "    _lines,"),
+      ValidLine(187, "    {"),
+      ValidLine(188, "      ..._state,"),
+      ValidLine(189, "      types: pipe("),
+      ValidLine(190, "        .types,"),
+      ValidLine(191, "        findEndsOfTypes,"),
+      ValidLine(192, "      )(_state),"),
+      ValidLine(193, "    },"),
+      ValidLine(194, "  )"),
+      ValidLine(195, "}"),
+      EmptyLine(196)
     ],
     {
       assignments: [
         #[107, "export", "Line"],
-        #[177, "export", "processTypesAndAliases"]
+        #[173, "export", "processTypesAndAliases"]
       ],
       importHeads: [],
       importTails: [],
@@ -261,8 +257,7 @@
         Import("@/Log", #[11, 11], "TypeSig"),
         Import("@/Signature", #[12, 12], "CString"),
         Import("@/String", #[13, 13], "TypeDef"),
-        Import("@/Type", #[14, 14], ""),
-        Import("IO", #[173, 173], "")
+        Import("@/Type", #[14, 14], "")
       ],
       signatures: [],
       types: []
