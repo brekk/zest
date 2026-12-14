@@ -13,8 +13,8 @@
       "description": "Study"
     },
     {
-      "minVersion": "1.0.3",
-      "url": "https://github.com/brekk/party-bus/archive/refs/tags/v1.0.3.zip",
+      "minVersion": "1.0.4",
+      "url": "https://github.com/brekk/party-bus/archive/refs/tags/v1.0.4.zip",
       "description": "PartyBus"
     },
     {
@@ -28,8 +28,8 @@
       "description": "whim"
     },
     {
-      "minVersion": "5.1.0",
-      "url": "https://github.com/brekk/pyrite/archive/refs/tags/v5.1.0.zip",
+      "minVersion": "6.0.0",
+      "url": "https://github.com/brekk/pyrite/archive/refs/tags/v6.0.0.zip",
       "description": "pyrite"
     }
   ]
